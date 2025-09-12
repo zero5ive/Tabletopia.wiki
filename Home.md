@@ -5,7 +5,7 @@
 <h2>🏗️ 개발 가이드라인</h2>
 <h3>📋 코딩 표준</h3>
 <ul>
-<li><a href="">Database Naming Convention</a> - 데이터베이스 테이블/컬럼 네이밍 규칙</li>
+<li><a href="https://github.com/Shinlogis/Tabletopia/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%84%A4%EC%9D%B4%EB%B0%8D-%EC%BB%A8%EB%B2%A4%EC%85%98">Database Naming Convention</a> - 데이터베이스 네이밍 컨벤션</li>
 <li><a href="">Java Code Style Guide</a> - Java 코딩 컨벤션</li>
 <li><a href="">API Design Guidelines</a> - RESTful API 설계 가이드</li>
 <li><a href="">Git Convention</a> - 브랜치 전략 및 커밋 메시지 규칙</li>
