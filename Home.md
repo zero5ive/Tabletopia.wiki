@@ -10,11 +10,10 @@
 - [Java 코딩 컨벤션]  
 - [DB 네이밍 컨벤션](https://github.com/Shinlogis/Tabletopia/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%84%A4%EC%9D%B4%EB%B0%8D-%EC%BB%A8%EB%B2%A4%EC%85%98)  
 
+
 ### 🔨 Git 워크플로우
 - [이슈 관리 및 라벨링 규칙](https://github.com/Shinlogis/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99)
-- [브랜치 전략](https://github.com/Shinlogis/Tabletopia/wiki/%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5) 
-- [커밋 메시지 규칙](https://github.com/Shinlogis/Tabletopia/wiki/%EC%BB%A4%EB%B0%8B-%EB%A9%94%EC%8B%9C%EC%A7%80-%EA%B7%9C%EC%B9%99) 
-- [PR 및 코드 리뷰 규칙](https://github.com/Shinlogis/Tabletopia/wiki/PR-%EB%B0%8F-%EC%BD%94%EB%93%9C-%EB%A6%AC%EB%B7%B0-%EA%B7%9C%EC%B9%99)
+- [Git 워크플로우](https://github.com/Shinlogis/Tabletopia/wiki/Git-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 ### 📚 RESTful API 설계 가이드
 - [RESTful API 설계 가이드(초안)](https://github.com/Shinlogis/Tabletopia/wiki/RESTful-API-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C-(%EC%B4%88%EC%95%88))  
