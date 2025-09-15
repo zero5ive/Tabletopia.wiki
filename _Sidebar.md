@@ -15,10 +15,16 @@
         </ul>
     </li>
     <li>
-        <strong>🔨 브랜치 전략 및 커밋 메시지 규칙</strong>
+        <strong>🔨 Git 워크플로우</strong>
         <ul>
             <li>
-                <a href="https://github.com/Shinlogis/Tabletopia/wiki/%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5-%EB%B0%8F-%EC%BB%A4%EB%B0%8B-%EB%A9%94%EC%8B%9C%EC%A7%80-%EA%B7%9C%EC%B9%99">브랜치 전략 및 커밋 메시지 가이드</a>
+                <a href="https://github.com/Shinlogis/Tabletopia/wiki/%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5">브랜치 전략</a>
+            </li>
+            <li>
+                <a href="https://github.com/Shinlogis/Tabletopia/wiki/%EC%BB%A4%EB%B0%8B-%EB%A9%94%EC%8B%9C%EC%A7%80-%EA%B7%9C%EC%B9%99">커밋 메시지 규칙</a>
+            </li>
+            <li>
+                <a href="https://github.com/Shinlogis/Tabletopia/wiki/PR-%EB%B0%8F-%EC%BD%94%EB%93%9C-%EB%A6%AC%EB%B7%B0-%EA%B7%9C%EC%B9%99">PR 및 코드 리뷰 규칙</a>
             </li>
         </ul>
     </li>
