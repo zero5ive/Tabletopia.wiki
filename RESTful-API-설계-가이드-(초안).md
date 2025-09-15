@@ -1,20 +1,20 @@
 # RESTful API 설계 가이드
 
 ## 📋 목차
-- [REST API 기본 원칙](#-rest-api-기본-원칙)
-- [URL 설계 규칙](#-url-설계-규칙)
-- [HTTP 메서드 사용법](#-http-메서드-사용법)
-- [응답 형식 및 상태 코드](#-응답-형식-및-상태-코드)
-- [에러 처리](#-에러-처리)
-- [인증 및 보안](#-인증-및-보안)
-- [API 문서화](#-api-문서화)
+- [REST API 기본 원칙](#rest-api-기본-원칙)
+- [URL 설계 규칙](#url-설계-규칙)
+- [HTTP 메서드 사용법](#http-메서드-사용법)
+- [응답 형식 및 상태 코드](#응답-형식-및-상태-코드)
+- [에러 처리](#에러-처리)
+- [인증 및 보안](#인증-및-보안)
+- [API 문서화](#api-문서화)
 
 ---
 
-## 🎯 REST API 기본 원칙
+## REST API 기본 원칙
 
-### REST란?
-**REST** (Representational State Transfer)는 웹의 기존 기술과 HTTP 프로토콜을 그대로 활용하여 웹의 장점을 최대한 활용할 수 있는 아키텍처입니다.
+### REST(Representational State Transfer)란?
+웹의 기존 기술과 HTTP 프로토콜을 그대로 활용하여 웹의 장점을 최대한 활용할 수 있는 아키텍처
 
 ### REST의 6가지 원칙
 1. **무상태성 (Stateless)**: 각 요청은 독립적이며 서버는 클라이언트 상태를 저장하지 않음
@@ -26,7 +26,7 @@
 
 ---
 
-## 🔗 URL 설계 규칙
+## URL 설계 규칙
 
 ### 기본 원칙
 ```
@@ -35,7 +35,7 @@ https://api.example.com/{version}/{resource}/{resource-id}/{sub-resource}
 
 ### URL 설계 규칙
 
-#### ✅ 올바른 예시
+#### 올바른 예시
 ```bash
 # 리소스는 복수형 명사 사용
 GET /api/v1/users
@@ -51,36 +51,35 @@ GET /api/v1/users?role=admin&sort=created_at&limit=20&offset=0
 GET /api/v1/products?category=electronics&min_price=100&max_price=500
 ```
 
-#### ❌ 잘못된 예시
+#### 잘못된 예시
 ```bash
 # 동사 사용 금지
-GET /api/v1/getUsers        # ❌
-GET /api/v1/createUser      # ❌
-POST /api/v1/users          # ✅
+GET /api/v1/getUsers        (X)
+GET /api/v1/createUser      (X)
+POST /api/v1/users          (X)
 
 # 단수형 사용 금지  
-GET /api/v1/user            # ❌
-GET /api/v1/users           # ✅
+GET /api/v1/user            (X)
+GET /api/v1/users           (O)
 
 # 언더스코어 대신 하이픈 사용
-GET /api/v1/user_orders     # ❌
-GET /api/v1/user-orders     # ✅
+GET /api/v1/user_orders     (X)
+GET /api/v1/user-orders     (O)
 
 # 파일 확장자 포함 금지
-GET /api/v1/users.json      # ❌
-GET /api/v1/users           # ✅ (Accept 헤더로 처리)
+GET /api/v1/users.json      (X)
+GET /api/v1/users           (O - Accept 헤더로 처리)
 ```
 
 ### URL 명명 규칙
 - **복수형 명사** 사용: `/users`, `/products`, `/orders`
 - **소문자** 사용: `/users` (not `/Users`)
 - **하이픈(-)** 사용: `/user-profiles` (not `/user_profiles`)
-- **동사 금지**: `/getUsers` ❌, `/users` ✅
-- **일관성 유지**: 전체 API에서 동일한 패턴 사용
+- **동사 금지**: `/getUsers` X, `/users` O
 
 ---
 
-## 🔧 HTTP 메서드 사용법
+## HTTP 메서드 사용법
 
 ### 주요 HTTP 메서드
 
@@ -151,7 +150,7 @@ Content-Type: application/json
 
 ---
 
-## 📊 응답 형식 및 상태 코드
+## 응답 형식 및 상태 코드
 
 ### JSON 응답 형식
 
@@ -230,7 +229,7 @@ Content-Type: application/json
 
 ---
 
-## ❌ 에러 처리
+## 에러 처리
 
 ### 에러 응답 형식
 ```json
@@ -276,8 +275,8 @@ INVALID_FORMAT          # 잘못된 형식
 
 # 비즈니스 로직 에러
 INSUFFICIENT_BALANCE    # 잔액 부족
-OUT_OF_STOCK           # 재고 부족
-DUPLICATE_ORDER        # 중복 주문
+OUT_OF_STOCK            # 재고 부족
+DUPLICATE_ORDER         # 중복 주문
 ```
 
 ### 에러 응답 예시
@@ -324,7 +323,7 @@ DUPLICATE_ORDER        # 중복 주문
 
 ---
 
-## 🔐 인증 및 보안
+## 인증 및 보안
 
 ### JWT 토큰 인증
 ```bash
@@ -375,7 +374,7 @@ app.use(cors({
 
 ---
 
-## 📚 API 문서화
+## API 문서화
 
 ### API 문서에 포함할 내용
 1. **개요**: API의 목적과 기본 정보
@@ -456,7 +455,7 @@ paths:
 
 ---
 
-## 🎯 우리 프로젝트 적용 예시
+## 우리 프로젝트 적용 예시
 
 ### Tabletopia API 구조 예시
 ```bash
@@ -499,7 +498,7 @@ DELETE /api/v1/reviews/{id}       # 리뷰 삭제
 
 ---
 
-## ✅ REST API 체크리스트
+## REST API 체크리스트
 
 ### 설계 단계
 - [ ] 리소스 식별 완료
@@ -521,7 +520,3 @@ DELETE /api/v1/reviews/{id}       # 리뷰 삭제
 - [ ] 에러 코드 문서화
 - [ ] 인증 방법 명시
 - [ ] 버전 관리 정책 수립
-
----
-
-**💡 팁**: REST API는 일관성이 가장 중요합니다. 팀 전체가 같은 패턴을 따르도록 하고, 예외 사항이 생기면 반드시 문서화하세요!
