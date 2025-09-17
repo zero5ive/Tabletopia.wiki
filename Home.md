@@ -29,7 +29,7 @@
 
 
 ## 🤝 협업 
-- [스프린트 방식](https://github.com/Shinlogis/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EA%B3%84%ED%9A%8D-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)  
+- [스프린트 방식](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EB%B0%A9%EC%8B%9D)  
 
 ### 스프린트 기록
 - 스프린트 계획서
