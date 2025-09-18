@@ -72,7 +72,7 @@ Jira-키 커밋타입: 제목
 **⚙️ Setting** | 개발 환경 세팅 | `PROJ-7 Setting: Docker 환경 구성 추가`
 **✅ Test** | 테스트 관련 | `PROJ-12 Test: 사용자 인증 단위 테스트 추가`
 **✨ Feature** | 기능 개발 | `PROJ-3 Feature: 소셜 로그인 기능 구현`
-**🎨 FrontEnd** | 프론트엔드 관련 | `PROJ-21 FrontEnd: 메인 페이지 UI 개선`
+**🎨 Frontend** | 프론트엔드 관련 | `PROJ-21 Frontend: 메인 페이지 UI 개선`
 **🐞 BugFix** | 버그 수정 | `PROJ-42 BugFix: 로그인 실패 시 에러 메시지 수정`
 **📝 Docs** | 문서 작성 및 수정 | `PROJ-56 Docs: README 설치 가이드 업데이트`
 **🔨 Refactor** | 코드 리팩토링 | `PROJ-34 Refactor: 결제 코드 구조 개선`
@@ -171,9 +171,9 @@ git push origin --delete feature/PROJ-3-user-dashboard
 ```bash
 # Jira: PROJ-15 "메인 페이지 반응형 UI"
 git checkout -b feature/PROJ-15-responsive-main develop
-git commit -m "PROJ-15 FrontEnd: 모바일 반응형 레이아웃 구현"
-git commit -m "PROJ-15 FrontEnd: 태블릿 화면 대응 추가"
-# PR 생성: "PROJ-15 FrontEnd: 메인 페이지 반응형 UI 구현"
+git commit -m "PROJ-15 Frontend: 모바일 반응형 레이아웃 구현"
+git commit -m "PROJ-15 Frontend: 태블릿 화면 대응 추가"
+# PR 생성: "PROJ-15 Frontend: 메인 페이지 반응형 UI 구현"
 ```
 
 #### **🐞 버그 수정 시나리오**
