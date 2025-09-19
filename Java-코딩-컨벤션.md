@@ -62,6 +62,11 @@
 
 ---
 
+
+## 도메인 주도 설계
+이번 프로젝트에서는 DDD(Domain Driven Design, 도메인 주도 설계)를 적용합니다.
+참고 링크: https://maybechrisk.tistory.com/92
+
 ## 패키지 구조
 
 ### 도메인별 분리 구조
