@@ -24,6 +24,7 @@
 ## 🏛️ 시스템 아키텍처  
 
 - 🗺️ 전체 시스템 구조  
+- [🎯 유즈케이스 다이어그램](https://github.com/zero5ive/Tabletopia/wiki/%EC%9C%A0%EC%A6%88%EC%BC%80%EC%9D%B4%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
 - [🗄️ DB 설계 / ERD](https://github.com/zero5ive/Tabletopia/wiki/ERD(Entity-Relationship-Diagram))  
 - 🧩 서비스 및 컴포넌트 구조  
 
