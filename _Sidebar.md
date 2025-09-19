@@ -1,6 +1,6 @@
-[Home](https://github.com/Shinlogis/Tabletopia/wiki)
+## [Home](https://github.com/Shinlogis/Tabletopia/wiki)
 
-## 🏗️ 개발 가이드라인
+### 🏗️ 개발 가이드라인
 - 📋 **코딩 표준**
   - [Java 코딩 컨벤션](https://github.com/zero5ive/Tabletopia/wiki/Java-%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
   - [DB 네이밍 컨벤션](https://github.com/zero5ive/Tabletopia/wiki/DB-%EB%84%A4%EC%9D%B4%EB%B0%8D-%EC%BB%A8%EB%B2%A4%EC%85%98)
@@ -10,14 +10,14 @@
 
 
 
-## 🏛️ 시스템 아키텍처
+### 🏛️ 시스템 아키텍처
 - 🗺️ 전체 시스템 구조
 - [🗄️ DB 설계 / ERD](https://github.com/zero5ive/Tabletopia/wiki/ERD(Entity-Relationship-Diagram))
 - 🧩 서비스 및 컴포넌트 구조
 
 
 
-## 🤝 협업
+### 🤝 협업
 - [🗓️ 스프린트 방식](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EB%B0%A9%EC%8B%9D)
 - 📑 **스프린트 기록**
   - 📝 스프린트 계획서
