@@ -261,6 +261,9 @@ public class MemberController {
     return member;
   }
 ```
+<img width="497" height="297" alt="image" src="https://github.com/user-attachments/assets/80a838b5-753d-4505-a549-9ea447b1811b" />
+
+위와 같은 형태로 확인 가능
 
 
 ---
