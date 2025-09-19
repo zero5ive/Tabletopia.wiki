@@ -35,5 +35,5 @@
 
 ### 📑 스프린트 기록  
 - 📝 스프린트 계획서  
-  - [Sprint 1차 계획서 (2025-09-15 ~ 2025-09-19)](https://github.com/zero5ive/Tabletopia/wiki/Sprint-1%EC%B0%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2025%E2%80%9009%E2%80%9015-~-2025%E2%80%9009%E2%80%9019))  
+  - [Sprint 1차(2025-09-15 ~ 2025-09-19)](https://github.com/zero5ive/Tabletopia/wiki/Sprint-1%EC%B0%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2025%E2%80%9009%E2%80%9015-~-2025%E2%80%9009%E2%80%9019))  
 - 🔍 스프린트 회고록  
