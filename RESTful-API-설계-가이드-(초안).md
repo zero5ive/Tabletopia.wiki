@@ -231,28 +231,13 @@ Content-Type: application/json
 
 ## 에러 처리
 
-### 에러 응답 형식
+### 에러 응답 형식 (<- 검수 완료)
 ```json
 {
-  "success": false,
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "입력 데이터에 오류가 있습니다.",
-    "details": [
-      {
-        "field": "email",
-        "message": "이메일 형식이 올바르지 않습니다."
-      },
-      {
-        "field": "password",
-        "message": "비밀번호는 8자 이상이어야 합니다."
-      }
-    ]
-  },
-  "meta": {
-    "timestamp": "2025-09-14T10:30:00Z",
-    "request_id": "req_12345"
-  }
+    "success": false,
+    "message": "비밀번호는 8자 이상이어야 합니다",
+    "errorCode": "VALIDATION_FAILED",
+    "timestamp": "2025-09-19T10:30:00"
 }
 ```
 
