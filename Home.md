@@ -24,7 +24,7 @@
 ## 🏛️ 시스템 아키텍처
 
 - 전체 시스템 구조  
-- [DB 설계 / ERD]-(https://github.com/zero5ive/Tabletopia/wiki/ERD(Entity-Relationship-Diagram))
+- [DB 설계 / ERD](https://github.com/zero5ive/Tabletopia/wiki/ERD(Entity-Relationship-Diagram))
 - 서비스 및 컴포넌트 구조  
 
 
