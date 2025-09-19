@@ -7,7 +7,7 @@
 ## 🏗️ 개발 가이드라인
 
 ### 📋 코딩 표준
-- [Java 코딩 컨벤션]  
+- [Java 코딩 컨벤션](https://github.com/zero5ive/Tabletopia/wiki/Java-%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98) 
 - [DB 네이밍 컨벤션](https://github.com/zero5ive/Tabletopia/wiki/DB-%EB%84%A4%EC%9D%B4%EB%B0%8D-%EC%BB%A8%EB%B2%A4%EC%85%98)  
 
 
@@ -24,7 +24,7 @@
 ## 🏛️ 시스템 아키텍처
 
 - 전체 시스템 구조  
-- DB 설계 / ERD  
+- [DB 설계 / ERD]-(https://github.com/zero5ive/Tabletopia/wiki/ERD(Entity-Relationship-Diagram))
 - 서비스 및 컴포넌트 구조  
 
 
