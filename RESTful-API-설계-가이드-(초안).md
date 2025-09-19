@@ -154,20 +154,16 @@ Content-Type: application/json
 
 ### JSON 응답 형식
 
-#### 성공 응답 형식
+#### 성공 응답 형식 <- 이렇게 바꿀까 싶음
 ```json
 {
-  "success": true,
-  "data": {
-    "id": 123,
-    "name": "김예진",
-    "email": "yejin@example.com",
-    "created_at": "2025-09-14T10:30:00Z"
-  },
-  "meta": {
-    "timestamp": "2025-09-14T10:30:00Z",
-    "version": "1.0"
-  }
+    "success": true,
+    "message": "로그인 성공",
+    "data": {
+        "memberId": 1,
+        "name": "김철수",
+        "email": "test@test.com"
+    }
 }
 ```
 
