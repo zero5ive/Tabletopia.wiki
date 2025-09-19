@@ -22,14 +22,8 @@
 * `main` : 배포 가능한 안정적인 코드만 유지
 * `develop` : 개발 중인 기능들이 통합되는 브랜치
 
-### 보조 브랜치
-* `feature/*` : 새로운 기능 개발
-* `hotfix/*` : 운영 환경의 긴급 버그 수정
-* `release/*` : 배포 준비
-
 ### 브랜치 수명 주기
-1. `main`에서 `develop` 분기
-2. `develop`에서 `feature/기능명` 분기하여 개발
+1. Jira에서 main에서 분기한 브랜치를 생성하여 개발
 3. 개발 완료 후 `develop`으로 PR 및 머지
 4. `develop`에서 테스트 후 `main`으로 머지
 
@@ -37,24 +31,24 @@
 
 **형식**
 ```
-타입/기능명
-타입/Jira키-기능명  (Jira 연동 시)
+기능명
+Jira키-기능명  (Jira 연동 시)
 ```
 
 **에픽(Epic)** | **스토리(Story)** | **GitHub 브랜치 예시**
 ---|---|---
-**사용자 관리** | 로그인 | `feature/PROJ-3-user-login`
- | | 비밀번호 찾기/변경 | `feature/PROJ-5-user-password-reset`
-**마이페이지** | 회원 정보 수정 | `feature/PROJ-15-mypage-profile-update`
-| | 예약 내역 조회/필터링 | `feature/PROJ-21-mypage-reservations`
-| | 리뷰 작성 | `feature/PROJ-42-mypage-review`
-**긴급 수정** | 로그인 버그 수정 | `hotfix/login-session-error`
+**사용자 관리** | 로그인 | `PROJ-3-user-login`
+ | | 비밀번호 찾기/변경 | `PROJ-5-user-password-reset`
+**마이페이지** | 회원 정보 수정 | `PROJ-15-mypage-profile-update`
+| | 예약 내역 조회/필터링 | `PROJ-21-mypage-reservations`
+| | 리뷰 작성 | `PROJ-42-mypage-review`
+**긴급 수정** | 로그인 버그 수정 | `login-session-error`
 
 **명명 원칙**
 * 영어 소문자 사용
 * 단어는 하이픈(-)으로 구분
 * 명확하고 간결한 설명
-* Jira 이슈 번호가 있다면 포함 (예: `feature/PROJ-3-user-auth`)
+* Jira 이슈 번호가 있다면 포함 (예: `PROJ-3-user-auth`)
 
 ---
 
