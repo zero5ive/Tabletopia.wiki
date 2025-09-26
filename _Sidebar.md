@@ -26,3 +26,4 @@
     - [Sprint 2차 계획서 (2025-09-22 ~ 2025-09-26)](https://github.com/zero5ive/Tabletopia/wiki/Sprint-2%EC%B0%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2025%E2%80%9009%E2%80%9022-~-2025%E2%80%9009%E2%80%9026))
   - 🔍 스프린트 회고록
   - [스프린트 주간 회고 ‐ Sprint 1](https://github.com/zero5ive/Tabletopia/wiki/Sprint-%5B1%5D-%ED%9A%8C%EA%B3%A0-(2025%E2%80%9009%E2%80%9019))
+  - [스프린트 주간 회고 ‐ Sprint 2](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%A3%BC%EA%B0%84-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-2)
