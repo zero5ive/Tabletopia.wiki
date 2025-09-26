@@ -53,3 +53,6 @@
     - [김예진 개인회고 - Spring 2](https://github.com/zero5ive/Tabletopia/wiki/%5B%EA%B9%80%EC%98%88%EC%A7%84%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B2%5D-(2025%E2%80%9009%E2%80%9026))
 
     - [김지민 개인 회고 - Sprint 2](https://github.com/zero5ive/Tabletopia/wiki/%EA%B9%80%EC%A7%80%EB%AF%BC-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-2)
+
+
+    - [서예닮 개인 회고 - Sprint 2] (https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%84%9C%EC%98%88%EB%8B%AE%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B2%5D-(2025%E2%80%909%E2%80%9026))
