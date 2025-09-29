@@ -61,4 +61,4 @@
 
     - [이세형 개인 회고 - Sprint 2](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%9D%B4%EC%84%B8%ED%98%95%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B2%5D-(2025%E2%80%9009%E2%80%9026))
 
-    - [성유진 개인 회고 - Sprint 2](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%84%B1%EC%9C%A0%EC%A7%84%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B2%5D-(2025%E2%80%909%E2%80%9026)))
+    - [성유진 개인 회고 - Sprint 2](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%84%B1%EC%9C%A0%EC%A7%84%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B2%5D-(2025%E2%80%909%E2%80%9026))
