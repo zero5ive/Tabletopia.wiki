@@ -8,7 +8,7 @@
 - [🔀 Git 워크플로우](https://github.com/Shinlogis/Tabletopia/wiki/Git-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0-%EA%B0%80%EC%9D%B4%EB%93%9C)
 - [📚 RESTful API 설계 가이드](https://github.com/Shinlogis/Tabletopia/wiki/RESTful-API-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C-(%EC%B4%88%EC%95%88))
 
-
+## 🤔 개발 고민과 의사결정
 
 ### 🏛️ 시스템 아키텍처
 - 🗺️ 전체 시스템 구조
