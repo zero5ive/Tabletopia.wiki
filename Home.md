@@ -72,7 +72,7 @@
 
     - [김지민 개인 회고 - Sprint 3]()
 
-    - [서예닮 개인 회고 - Sprint 3]()
+    - [서예닮 개인 회고 - Sprint 3](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%84%9C%EC%98%88%EB%8B%AE%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B3%5D-(2025%E2%80%9010%E2%80%902))
 
     - [성유진 개인 회고 - Sprint 3]()
 
