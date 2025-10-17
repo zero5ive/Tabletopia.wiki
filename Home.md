@@ -46,7 +46,7 @@
   - [Sprint 5차 계획서 (2025-10-13 ~ 2025-10-17)](https://github.com/zero5ive/Tabletopia/wiki/Sprint-5%EC%B0%A8-%EA%B3%84%ED%9A%8D%EC%84%9C-(2025%E2%80%9010%E2%80%9018-~-2025%E2%80%9010%E2%80%9020))
 
 - 🔍 스프린트 회고록  
-  - [스프린트 주간 회고 ‐ Sprint 1](https://github.com/zero5ive/Tabletopia/wiki/Sprint-%5B1%5D-%ED%9A%8C%EA%B3%A0-(2025%E2%80%9009%E2%80%9019))
+  - [스프린트 주간 회고 ‐ Sprint 1](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%A3%BC%EA%B0%84-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-1)
 
      - [김예진 개인 회고 ‐ Sprint 1](https://github.com/zero5ive/Tabletopia/wiki/%5B%EA%B9%80%EC%98%88%EC%A7%84%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B1%5D-(2025%E2%80%9009%E2%80%9019))
 
