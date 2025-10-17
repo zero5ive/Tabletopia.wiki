@@ -90,4 +90,4 @@
 
     - [성유진 개인 회고 - Sprint 4]()
 
-    - [이세형 개인 회고 - Sprint 4]()
+    - [이세형 개인 회고 - Sprint 4](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%84%B8%ED%98%95-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-4)
