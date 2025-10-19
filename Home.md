@@ -85,7 +85,7 @@
 
 - [스프린트 주간 회고 ‐ Sprint 4](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%A3%BC%EA%B0%84-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-4)
   - [김예진 개인 회고 - Sprint 4]()
-  - [김지민 개인 회고 - Sprint 4]()
+  - [김지민 개인 회고 - Sprint 4](https://github.com/zero5ive/Tabletopia/wiki/%EA%B9%80%EC%A7%80%EB%AF%BC-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-4)
   - [서예닮 개인 회고 - Sprint 4]()
   - [성유진 개인 회고 - Sprint 4](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%84%B1%EC%9C%A0%EC%A7%84%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B4%5D-(2025%E2%80%9010%E2%80%9017))
   - [이세형 개인 회고 - Sprint 4](https://github.com/zero5ive/Tabletopia/wiki/%5B%EC%9D%B4%EC%84%B8%ED%98%95%5D-%EA%B0%9C%EC%9D%B8-%ED%9A%8C%EA%B3%A0-%E2%80%90-Sprint-%5B4%5D-(2025%E2%80%9010%E2%80%9017))
