@@ -32,7 +32,7 @@
 ## 🤔 개발 고민과 의사결정  
 - [인증 방식 선택 기록 (JWT vs 세션)](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B8%EC%A6%9D-%EB%B0%A9%EC%8B%9D-%EC%84%A0%ED%83%9D-%EA%B8%B0%EB%A1%9D-(JWT-vs-%EC%84%B8%EC%85%98))  
 - [테이블 선점에 Redis 도입하기](https://github.com/zero5ive/Tabletopia/wiki/Redis-%EA%B8%B0%EB%B0%98-%EC%8B%A4%EC%8B%9C%EA%B0%84-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A0%EC%A0%90-%EC%8B%9C%EC%8A%A4%ED%85%9C)
-- [네이버클라우드에 배포하기](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8---%EB%A6%AC%EC%95%A1%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%B0%B0%ED%8F%AC)
+- [네이버 클라우드에 배포하기](https://github.com/zero5ive/Tabletopia/wiki/%EC%8A%A4%ED%94%84%EB%A7%81-%EB%B6%80%ED%8A%B8---%EB%A6%AC%EC%95%A1%ED%8A%B8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%B0%B0%ED%8F%AC)
 
 ---
 
