@@ -183,9 +183,9 @@ reservation:cache:{restaurantId}:{tableId}:{timeSlot}
 ### 시스템 구성도
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        클라이언트                             │
-│  (웨일 브라우저)  (엣지 브라우저)  (크롬 브라우저)              │
-└───────────────────┬─────────────┬──────────────┬─────────────┘
+│                        클라이언트                           │
+│  (웨일 브라우저)  (엣지 브라우저)  (크롬 브라우저)            │
+└───────────────────┬─────────────┬──────────────┬────────────┘
                     │             │              │
                     ▼             ▼              ▼
             ┌───────────────────────────────────────┐
@@ -194,16 +194,16 @@ reservation:cache:{restaurantId}:{tableId}:{timeSlot}
                             │
         ┌───────────────────┼───────────────────┐
         ▼                   ▼                   ▼
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│  서버 A      │     │  서버 B      │     │  서버 C      │
-│ (Spring)     │     │ (Spring)     │     │ (Spring)     │
-└──────┬───────┘     └──────┬───────┘     └──────�┬───────┘
+┌─────────────┐     ┌─────────────┐     ┌──────────────┐
+│  서버 A     │     │  서버 B      │     │  서버 C      │
+│ (Spring)    │     │ (Spring)     │    │ (Spring)     │
+└──────┬──────┘     └──────┬───────┘    └──────�┬─────┘
        │                    │                    │
        └────────────────────┼────────────────────┘
                             ▼
                     ┌──────────────┐
                     │   Redis      │  ◀── 모든 서버가 공유
-                    │  (분산 저장소) │
+                    │ (분산 저장소) │
                     └──────────────┘
                             │
                     ┌──────────────┐
@@ -749,11 +749,9 @@ ttl "table:selection:1_2_2025-10-11_19:00"
 (integer) 1  # 1이면 접속 중
 ```
 
-####
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h4>캐시 모니터링</h4>
-<pre><code class="language-bash"># 캐시된 예약 정보 목록
+#### 캐시 모니터링
+```bash
+# 캐시된 예약 정보 목록
 127.0.0.1:6379&gt; keys "reservation:cache:*"
 1) "reservation:cache:1:1:2025-10-11T19:00"
 2) "reservation:cache:1:2:2025-10-11T19:00"
@@ -765,20 +763,26 @@ ttl "table:selection:1_2_2025-10-11_19:00"
 
 # 캐시 히트율 확인
 127.0.0.1:6379&gt; info stats
+
 # keyspace_hits: 캐시 히트 수
+
 # keyspace_misses: 캐시 미스 수
-</code></pre>
-<h4>실시간 모니터링</h4>
-<pre><code class="language-bash"># 실시간 명령어 모니터링 (디버깅용)
+```
+
+#### 실시간 모니터링
+```bash
+# 실시간 명령어 모니터링 (디버깅용)
 127.0.0.1:6379&gt; monitor
 OK
 1602345678.123456 [0 127.0.0.1:12345] "SET" "table:selection:1_2_2025-10-11_19:00" ...
 1602345679.234567 [0 127.0.0.1:12346] "GET" "table:selection:1_2_2025-10-11_19:00"
 
 # Ctrl+C로 종료
-</code></pre>
-<h4>메모리 사용량 확인</h4>
-<pre><code class="language-bash"># 메모리 정보
+```
+
+#### 메모리 사용량 확인
+```bash
+# 메모리 정보
 127.0.0.1:6379&gt; info memory
 # used_memory: 1048576  (1MB)
 # used_memory_human: 1.00M
@@ -788,9 +792,10 @@ OK
 # 데이터베이스 정보
 127.0.0.1:6379&gt; info keyspace
 # db0:keys=25,expires=20,avg_ttl=245678
-</code></pre>
-<h4>데이터 정리</h4>
-<pre><code class="language-bash"># 특정 키 삭제
+```
+#### 데이터 정리
+```bash
+# 특정 키 삭제
 127.0.0.1:6379&gt; del "table:selection:1_2_2025-10-11_19:00"
 (integer) 1
 
@@ -804,34 +809,40 @@ redis-cli keys "table:selection:*" | xargs redis-cli del
 # 현재 DB 전체 삭제 (⚠️ 주의!)
 127.0.0.1:6379&gt; flushdb
 OK
-</code></pre>
-<h3>애플리케이션 로그 확인</h3>
-<h4>정상 동작 로그</h4>
-<pre><code class="language-log">2025-10-11 14:30:00 DEBUG RealtimeTableSelectionController - 레스토랑 1 접속 요청: 세션 abc123
+```
+### 애플리케이션 로그 확인
+#### 정상 동작 로그
+```log
+2025-10-11 14:30:00 DEBUG RealtimeTableSelectionController - 레스토랑 1 접속 요청: 세션 abc123
 2025-10-11 14:30:00 DEBUG RedisTableSelectionService - ✅ 접속자 추가: restaurantId=1, sessionId=abc123
 2025-10-11 14:30:15 DEBUG RedisTableSelectionService - ✅ Redis 저장: table:selection:1_2_2025-10-11_19:00
 2025-10-11 14:30:20 DEBUG RedisTableSelectionService - ✅ Redis 조회: table:selection:1_2_2025-10-11_19:00
 2025-10-11 14:30:25 DEBUG RedisTableSelectionService - ✅ 캐시 HIT: reservation:cache:1:1:2025-10-11T19:00
-</code></pre>
-<h4>에러 로그</h4>
-<pre><code class="language-log">2025-10-11 14:30:00 ERROR RedisTableSelectionService - ❌ Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
+```
+#### 에러 로그
+```log
+2025-10-11 14:30:00 ERROR RedisTableSelectionService - ❌ Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
 io.lettuce.core.RedisConnectionException: Unable to connect to Redis
-</code></pre>
-<hr>
-<h2>트러블슈팅</h2>
-<h3>문제 1: Redis 연결 실패</h3>
-<p><strong>증상:</strong></p>
-<pre><code>Error creating bean with name 'redisTemplate'
+```
+---
+## 트러블슈팅
+### 문제 1: Redis 연결 실패
+**증상:**
+```
+Error creating bean with name 'redisTemplate'
 Unable to connect to Redis
-</code></pre>
+```
 <p><strong>원인:</strong></p>
 <ul>
 <li>Redis 서버가 실행되지 않음</li>
 <li>포트가 다름</li>
 <li>비밀번호 불일치</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-bash"># 1. Redis 실행 확인
+
+**해결:**
+
+```bash
+# 1. Redis 실행 확인
 redis-cli ping
 # 출력: PONG 나와야 정상
 
@@ -843,23 +854,31 @@ docker restart redis-tabletopia
 
 # 4. 포트 확인
 netstat -an | grep 6379
-</code></pre>
-<h3>문제 2: LocalDateTime 직렬화 오류</h3>
-<p><strong>증상:</strong></p>
-<pre><code>SerializationException: Could not write JSON: 
+
+```
+---
+
+### 문제 2: LocalDateTime 직렬화 오류
+**증상:**
+```
+SerializationException: Could not write JSON: 
 Java 8 date/time type `java.time.LocalDateTime` not supported
-</code></pre>
-<p><strong>원인:</strong></p>
+```
+**원인:**
 <ul>
 <li>JavaTimeModule 미등록</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-java">// RedisConfig.java 확인
+
+**해결:**
+```java
+// RedisConfig.java 확인
 ObjectMapper objectMapper = new ObjectMapper();
 objectMapper.registerModule(new JavaTimeModule());  // ✅ 이게 있어야 함
 objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-</code></pre>
-<h3>문제 3: 캐시가 동작하지 않음</h3>
+```
+---
+
+### 문제 3: 캐시가 동작하지 않음
 <p><strong>증상:</strong></p>
 <ul>
 <li>매번 DB 쿼리 발생</li>
@@ -870,8 +889,10 @@ objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 <li>Redis 키가 정확하지 않음</li>
 <li>TTL이 너무 짧음</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-bash"># 1. 키 형식 확인
+
+**해결:**
+```bash
+# 1. 키 형식 확인
 redis-cli keys "reservation:cache:*"
 
 # 2. TTL 확인
@@ -879,8 +900,10 @@ redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 
 # 3. 로그 확인
 # 캐시 저장이 되는지 확인: "✅ 예약 캐시 저장"
-</code></pre>
-<h3>문제 4: 테이블 선점이 풀리지 않음</h3>
+```
+---
+
+### 문제 4: 테이블 선점이 풀리지 않음
 <p><strong>증상:</strong></p>
 <ul>
 <li>5분 후에도 테이블이 계속 빨간색</li>
@@ -891,8 +914,10 @@ redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 <li>TTL이 설정되지 않음</li>
 <li>시간이 만료되어도 Redis에서 삭제 안 됨</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-bash"># 1. TTL 확인
+
+**해결:**
+```bash
+# 1. TTL 확인
 redis-cli ttl "table:selection:1_2_2025-10-11_19:00"
 (integer) -1  # -1이면 TTL이 없음 (문제!)
 
@@ -907,18 +932,24 @@ redisTemplate.opsForValue().set(
     TABLE_SELECTION_TTL,  // ✅ 이게 있어야 함
     TimeUnit.MINUTES
 );
-</code></pre>
-<h3>문제 5: Redis 메모리 부족</h3>
+```
+---
+
+### 문제 5: Redis 메모리 부족
 <p><strong>증상:</strong></p>
-<pre><code>OOM command not allowed when used memory &gt; 'maxmemory'
-</code></pre>
+
+```
+OOM command not allowed when used memory &gt; 'maxmemory'
+```
 <p><strong>원인:</strong></p>
 <ul>
 <li>Redis 메모리 제한 초과</li>
 <li>만료되지 않는 키가 계속 쌓임</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-bash"># 1. 메모리 사용량 확인
+
+**해결:**
+```bash
+# 1. 메모리 사용량 확인
 redis-cli info memory
 
 # 2. 메모리 제한 확인
@@ -933,8 +964,10 @@ maxmemory-policy allkeys-lru  # LRU 방식으로 오래된 키 삭제
 
 # 5. 불필요한 키 삭제
 redis-cli flushdb  # ⚠️ 개발 환경만
-</code></pre>
-<h3>문제 6: 멀티 서버 환경에서 동기화 안 됨</h3>
+```
+---
+
+### 문제 6: 멀티 서버 환경에서 동기화 안 됨
 <p><strong>증상:</strong></p>
 <ul>
 <li>서버 A에서 선점한 테이블을 서버 B에서도 선점 가능</li>
@@ -944,8 +977,10 @@ redis-cli flushdb  # ⚠️ 개발 환경만
 <li>여전히 메모리 캐시 사용 중</li>
 <li>Redis 연결 실패 시 Fallback으로 메모리 사용</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-java">// 1. Redis 사용 확인
+
+**해결:**
+```java
+// 1. Redis 사용 확인
 log.debug("✅ Redis 저장: {}", redisKey);  // 이 로그가 나오는지 확인
 
 // 2. 두 서버가 같은 Redis를 바라보는지 확인
@@ -955,18 +990,23 @@ spring.data.redis.host=redis.example.com  # ✅ 공통 Redis 서버
 
 // 3. Redis 연결 테스트
 redis-cli -h redis.example.com -p 6379 ping
-</code></pre>
-<h3>문제 7: NOAUTH Authentication required</h3>
-<p><strong>증상:</strong></p>
-<pre><code>redis-cli ping
+```
+---
+
+### 문제 7: NOAUTH Authentication required
+**증상:**
+```
+redis-cli ping
 (error) NOAUTH Authentication required
-</code></pre>
+```
 <p><strong>원인:</strong></p>
 <ul>
 <li>Redis에 비밀번호가 설정됨</li>
 </ul>
-<p><strong>해결:</strong></p>
-<pre><code class="language-bash"># 1. 인증 후 사용
+
+**해결:**
+```bash
+# 1. 인증 후 사용
 redis-cli
 127.0.0.1:6379&gt; auth your_password
 OK
@@ -978,18 +1018,25 @@ redis-cli -a your_password
 
 # 3. application.properties 확인
 spring.data.redis.password=your_password
-</code></pre>
-<hr>
-<h2>성능 최적화</h2>
-<h3>1. TTL 최적화</h3>
-<p><strong>현재 설정:</strong></p>
-<pre><code class="language-java">private static final long TABLE_SELECTION_TTL = 5;      // 5분
+```
+---
+
+## 성능 최적화
+### 1. TTL 최적화
+
+**현재 설정:**
+
+```java
+private static final long TABLE_SELECTION_TTL = 5;      // 5분
 private static final long CONNECTED_USERS_TTL = 30;     // 30분
 private static final long RESERVATION_CACHE_TTL = 10;   // 10분
-</code></pre>
-<p><strong>최적화 방안:</strong></p>
-<h4>테이블 선점 TTL (현재 5분)</h4>
-<pre><code>너무 짧으면: 사용자가 느긋하게 결제할 시간 부족
+```
+**최적화 방안:**
+
+#### 테이블 선점 TTL (현재 5분)
+
+```
+너무 짧으면: 사용자가 느긋하게 결제할 시간 부족
 너무 길면: 다른 사용자 대기 시간 증가
 
 권장: 5-10분
@@ -1002,18 +1049,23 @@ private static final long RESERVATION_CACHE_TTL = 10;   // 10분
 
 권장: 30-60분
 - 활성 체크와 함께 사용
-</code></pre>
-<h4>예약 캐시 TTL (현재 10분)</h4>
-<pre><code>너무 짧으면: 캐시 효과 감소
+```
+
+#### 예약 캐시 TTL (현재 10분)
+```
+너무 짧으면: 캐시 효과 감소
 너무 길면: 실시간성 떨어짐
 
 권장: 5-15분
 - 예약이 잦은 시간대: 5분
 - 예약이 드문 시간대: 15분
-</code></pre>
+```
+
 <h3>2. 캐시 히트율 개선</h3>
 <h4>캐시 워밍 (Cache Warming)</h4>
-<pre><code class="language-java">/**
+
+```java
+/**
  * 인기 시간대 예약 정보 미리 캐싱
  */
 @Scheduled(fixedRate = 300000)  // 5분마다
@@ -1030,9 +1082,10 @@ public void warmupCache() {
     }
     log.info("캐시 워밍 완료");
 }
-</code></pre>
-<h4>캐시 무효화 개선</h4>
-<pre><code class="language-java">/**
+```
+#### 캐시 무효화 개선
+```java
+/**
  * 예약 완료 시 관련 캐시 모두 무효화
  */
 public void invalidateReservationCache(Long restaurantId, String date) {
@@ -1045,10 +1098,12 @@ public void invalidateReservationCache(Long restaurantId, String date) {
         log.info("캐시 무효화: {}개 키 삭제", keys.size());
     }
 }
-</code></pre>
+```
 <h3>3. Redis 파이프라이닝</h3>
-<p><strong>문제:</strong></p>
-<pre><code class="language-java">// 테이블 4개 조회 → Redis 요청 4번 = 왕복 4번
+
+**문제:**
+```java
+// 테이블 4개 조회 → Redis 요청 4번 = 왕복 4번
 for (RestaurantTableDto table : tables) {
     TableSelectionInfo info = redisTableSelectionService.getTableSelection(key);
 }
@@ -1070,14 +1125,16 @@ public List&lt;TableSelectionInfo&gt; getTableSelectionsBatch(List&lt;String&gt;
         .map(obj -&gt; obj instanceof TableSelectionInfo ? (TableSelectionInfo) obj : null)
         .collect(Collectors.toList());
 }
-</code></pre>
-<p><strong>효과:</strong></p>
-<pre><code>Before: 테이블 4개 → 왕복 4번 (약 4-8ms)
+```
+**효과:**
+```
+Before: 테이블 4개 → 왕복 4번 (약 4-8ms)
 After:  테이블 4개 → 왕복 1번 (약 1-2ms)
-</code></pre>
-<h3>4. Connection Pool 튜닝</h3>
-<p><strong>application.properties:</strong></p>
-<pre><code class="language-properties"># 연결 풀 크기 (동시 접속자 수에 맞게 조정)
+```
+### 4. Connection Pool 튜닝
+**application.properties:**
+```properties
+# 연결 풀 크기 (동시 접속자 수에 맞게 조정)
 spring.data.redis.lettuce.pool.max-active=20    # 최대 활성 연결
 spring.data.redis.lettuce.pool.max-idle=20      # 최대 유휴 연결
 spring.data.redis.lettuce.pool.min-idle=5       # 최소 유휴 연결
@@ -1089,15 +1146,18 @@ spring.data.redis.lettuce.shutdown-timeout=100ms
 # 클러스터 환경
 spring.data.redis.cluster.nodes=node1:6379,node2:6379,node3:6379
 spring.data.redis.cluster.max-redirects=3
-</code></pre>
-<p><strong>권장 설정 (동시 접속자 기준):</strong></p>
-<pre><code>100명 이하:  max-active=10, max-idle=10, min-idle=2
+```
+**권장 설정 (동시 접속자 기준):**
+```
+100명 이하:  max-active=10, max-idle=10, min-idle=2
 500명 이하:  max-active=20, max-idle=20, min-idle=5
 1000명 이하: max-active=50, max-idle=50, min-idle=10
-</code></pre>
-<h3>5. Redis 메모리 정책</h3>
-<p><strong>redis.conf 설정:</strong></p>
-<pre><code class="language-conf"># 메모리 제한
+```
+
+### 5. Redis 메모리 정책
+**redis.conf 설정:**
+```conf
+# 메모리 제한
 maxmemory 512mb
 
 # 메모리 정책 (TTL 있는 키만 삭제)
@@ -1108,16 +1168,18 @@ maxmemory-policy allkeys-lru
 
 # 샘플링 개수
 maxmemory-samples 5
-</code></pre>
-<p><strong>정책 비교:</strong></p>
-<pre><code>volatile-lru:  TTL 있는 키만 LRU 삭제 (권장)
+```
+**>정책 비교:**
+```
+volatile-lru:  TTL 있는 키만 LRU 삭제 (권장)
 allkeys-lru:   모든 키에서 LRU 삭제
 volatile-ttl:  TTL 짧은 것부터 삭제
 noeviction:    메모리 가득 차면 에러 (캐시용 비추천)
-</code></pre>
-<h3>6. 모니터링 지표</h3>
-<h4>체크해야 할 지표</h4>
-<pre><code class="language-bash"># 1. 캐시 히트율
+```
+### 6. 모니터링 지표
+#### 체크해야 할 지표
+```bash
+# 1. 캐시 히트율
 redis-cli info stats
 # keyspace_hits / (keyspace_hits + keyspace_misses) &gt; 0.8 목표
 
@@ -1132,9 +1194,10 @@ redis-cli info clients
 # 4. 명령 처리 속도
 redis-cli info stats
 # instantaneous_ops_per_sec 확인
-</code></pre>
-<h4>Spring Boot Actuator 연동</h4>
-<pre><code class="language-properties"># build.gradle
+```
+#### Spring Boot Actuator 연동
+```properties
+# build.gradle
 implementation 'org.springframework.boot:spring-boot-starter-actuator'
 implementation 'io.micrometer:micrometer-registry-prometheus'
 
@@ -1142,16 +1205,17 @@ implementation 'io.micrometer:micrometer-registry-prometheus'
 management.endpoints.web.exposure.include=health,metrics,prometheus
 management.endpoint.health.show-details=always
 management.metrics.export.prometheus.enabled=true
-</code></pre>
-<p><strong>확인:</strong></p>
-<pre><code class="language-bash"># Redis 헬스체크
+```
+**확인:**
+```bash
+# Redis 헬스체크
 curl http://localhost:8002/actuator/health
 
 # Redis 메트릭
 curl http://localhost:8002/actuator/metrics/cache.size
 curl http://localhost:8002/actuator/metrics/cache.gets
-</code></pre>
-<hr>
+```
+---
 <h2>프로덕션 체크리스트</h2>
 <h3>배포 전 확인사항</h3>
 <ul>
@@ -1209,18 +1273,22 @@ curl http://localhost:8002/actuator/metrics/cache.gets
 </ul>
 <h3>고가용성 구성 (선택)</h3>
 <h4>Redis Sentinel (자동 장애조치)</h4>
-<pre><code class="language-bash"># Sentinel 설정
+
+```bash
+# Sentinel 설정
 sentinel monitor mymaster 127.0.0.1 6379 2
 sentinel down-after-milliseconds mymaster 5000
 sentinel failover-timeout mymaster 10000
-</code></pre>
-<h4>Redis Cluster (분산)</h4>
-<pre><code class="language-bash"># 3개 마스터 + 3개 복제본
+```
+
+#### Redis Cluster (분산)
+```bash
+# 3개 마스터 + 3개 복제본
 redis-cli --cluster create \
   192.168.1.10:6379 192.168.1.11:6379 192.168.1.12:6379 \
   192.168.1.13:6379 192.168.1.14:6379 192.168.1.15:6379 \
   --cluster-replicas 1
-</code></pre>
+```
 <hr>
 <h2>참고 자료</h2>
 <h3>공식 문서</h3>
@@ -1247,6 +1315,7 @@ redis-cli --cluster create \
 버전 | 날짜 | 작성자 | 변경 내용
 -- | -- | -- | --
 1.0 | 2025-10-11 | 김예진 | 초안 작성
+1.1 | 2025-12-01 | 이세형 | 서식 및 버그 수정
 
 
 <hr>
@@ -1272,17 +1341,11 @@ save 900 1        # 900초마다 1개 이상 변경 시 저장
 save 300 10       # 300초마다 10개 이상 변경 시 저장
 save 60 10000     # 60초마다 10000개 이상 변경 시 저장
 </code></pre>
-<hr>
-<p><strong>작성자:</strong> 김예진<br>
-<strong>최종 수정일:</strong> 2025-10-11<br>
-<strong>문의:</strong> [이메일/슬랙 채널]</p>
-<pre><code>
-이제 완벽한 위키 문서가 완성되었습니다! 📚✨
-</code></pre>
-</body></html><!--EndFragment-->
+
 </body>
-</html>#### 캐시 모니터링
-```bash
+</html>
+#### 캐시 모니터링
+
 # 캐시된 예약 정보 목록
 127.0.0.1:6379> keys "reservation:cache:*"
 1) "reservation:cache:1:1:2025-10-11T19:00"
@@ -1291,13 +1354,12 @@ save 60 10000     # 60초마다 10000개 이상 변경 시 저장
 
 # 특정 예약 캐시 조회
 127.0.0.1:6379> get "reservation:cache:1:1:2025-10-11T19:00"
-"false"  # false = 예약 안됨, true = 예약됨
+"false"   # false = 예약 안됨, true = 예약됨
 
 # 캐시 히트율 확인
 127.0.0.1:6379> info stats
-# keyspace_hits: 캐시 히트 수
-# keyspace_misses: 캐시 미스 수
-```
+# keyspace_hits: 캐시 히트 수 (Redis 자동 누적)
+# keyspace_misses: 캐시 미스 수 (Redis 자동 누적)
 
 #### 실시간 모니터링
 ```bash
@@ -1775,5 +1837,11 @@ redis-cli --cluster create \
   192.168.1.13:6379 192.168.1.14:6379 192.168.1.15:6379 \
   --cluster-replicas 1
 ```
+---
+<p><strong>작성자:</strong> 김예진<br>
+<p><strong>최종 수정자:</p></strong> 이세형<br>
+<strong>최종 수정일:</strong> 2025-12-01<br>
+<strong>문의:</strong> henry200632@gmail.com</p>
+</body></html><!--EndFragment-->
 
 
