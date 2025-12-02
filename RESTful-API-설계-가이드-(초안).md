@@ -470,54 +470,40 @@ PUT    /api/v1/reviews/{id}       # 리뷰 수정
 DELETE /api/v1/reviews/{id}       # 리뷰 삭제
 ```
 
-### 프로젝트별 커스텀 규칙
-```bash
-# 프로젝트 고유 규칙이 있다면 여기에 추가
-# 예: 특정 비즈니스 로직에 따른 URL 패턴
-# 예: 특정 응답 형식 등
-```
-
-
-기본 원칙
-1. 명사 사용, 동사 금지
-✅ GET /members        (회원 목록)
-❌ GET /getMembers
-
-✅ POST /members       (회원 생성)  
-❌ POST /createMember
-2. 복수형 사용
-✅ /members, /orders, /products
-❌ /member, /order, /product
-3. 소문자와 하이픈 사용
-✅ /order-items
-❌ /orderItems, /Order_Items
-HTTP 메서드별 패턴
 GET    /members           // 전체 회원 목록
 GET    /members/{id}      // 특정 회원 조회
 POST   /members           // 회원 생성
 PUT    /members/{id}      // 회원 전체 수정
 PATCH  /members/{id}      // 회원 일부 수정
 DELETE /members/{id}      // 회원 삭제
+
+
 중첩 리소스
 GET    /members/{id}/orders           // 특정 회원의 주문 목록
 GET    /members/{id}/orders/{orderId} // 특정 회원의 특정 주문
 POST   /members/{id}/orders           // 특정 회원에게 주문 생성
+
+
 필터링과 검색
 GET /members?status=active           // 상태별 필터
 GET /members?page=1&size=10         // 페이징
 GET /members?search=김철수           // 검색
 GET /members?sort=createdAt&order=desc // 정렬
+
+
 특별한 액션이 필요한 경우
+
 1. 컨트롤러 패턴 (동사 허용)
 POST /members/{id}/activate    // 회원 활성화
 POST /members/{id}/deactivate  // 회원 비활성화
 POST /orders/{id}/cancel       // 주문 취소
+
 2. 상태 변경
 PATCH /members/{id}
 {
   "status": "active"
 }
-실제 예시
+
 # 인증
 POST   /auth/login
 POST   /auth/logout
@@ -542,34 +528,13 @@ DELETE /posts/{id}           // 게시글 삭제
 GET    /posts/{id}/comments     // 특정 게시글의 댓글 목록
 POST   /posts/{id}/comments     // 댓글 작성
 DELETE /comments/{commentId}    // 댓글 삭제 (독립적)
+```
+
 피해야 할 것들
-❌ /getAllMembers
-❌ /member_list  
-❌ /Members (대문자)
-❌ /members/delete/{id} (DELETE 메서드 사용해야 함)
-❌ /members/{id}/edit (GET /members/{id}로 조회 후 PUT으로 수정)
-
----
-
-## REST API 체크리스트
-
-### 설계 단계
-- [ ] 리소스 식별 완료
-- [ ] URL 패턴 일관성 확인
-- [ ] HTTP 메서드 적절히 사용
-- [ ] 상태 코드 정의 완료
-- [ ] 에러 응답 형식 표준화
-
-### 구현 단계
-- [ ] 인증/권한 처리 구현
-- [ ] 입력 유효성 검증
-- [ ] 에러 처리 로직 구현
-- [ ] 페이징 처리 (목록 API)
-- [ ] CORS 설정
-
-### 문서화 단계
-- [ ] API 문서 작성 완료
-- [ ] 예시 코드 포함
-- [ ] 에러 코드 문서화
-- [ ] 인증 방법 명시
-- [ ] 버전 관리 정책 수립
+```
+/getAllMembers
+/member_list  
+/Members (대문자)
+/members/delete/{id} (DELETE 메서드 사용해야 함)
+/members/{id}/edit (GET /members/{id}로 조회 후 PUT으로 수정)
+```
