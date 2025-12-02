@@ -19,11 +19,11 @@
 실시간 테이블 예약 시스템에서 여러 사용자가 동시에 같은 테이블을 선택하는 것을 방지하기 위해 **Redis 기반 분산 상태 관리**를 도입했습니다.
 
 ### 주요 특징
-- ✅ **멀티 서버 환경 지원**: 여러 대의 서버가 동일한 상태 공유
-- ✅ **데이터 영속성**: 서버 재시작해도 선점 정보 유지
-- ✅ **자동 만료(TTL)**: 만료된 데이터 자동 삭제로 메모리 관리
-- ✅ **DB 부하 감소**: 예약 확인 결과를 캐싱하여 쿼리 90% 감소
-- ✅ **실시간 동기화**: 모든 사용자가 실시간으로 동일한 테이블 상태 확인
+- **멀티 서버 환경 지원**: 여러 대의 서버가 동일한 상태 공유
+- **데이터 영속성**: 서버 재시작해도 선점 정보 유지
+- **자동 만료(TTL)**: 만료된 데이터 자동 삭제로 메모리 관리
+- **DB 부하 감소**: 예약 확인 결과를 캐싱하여 쿼리 90% 감소
+- **실시간 동기화**: 모든 사용자가 실시간으로 동일한 테이블 상태 확인
 
 ---
 
@@ -442,7 +442,7 @@ public void selectTable(
         TableSelectStatus.PENDING
     );
     
-    // ✅ Redis에 저장 (5분 TTL)
+    // Redis에 저장 (5분 TTL)
     redisTableSelectionService.saveTableSelection(selectionKey, selectionInfo);
     
     // 모든 클라이언트에게 브로드캐스트
@@ -465,15 +465,15 @@ private boolean isTableReserved(Long restaurantId, Long tableId, String timeSlot
             return cachedResult;
         }
         
-        // ✅ 2. 캐시 MISS - DB 조회
+        // 2. 캐시 MISS - DB 조회
         boolean isReserved = reservationService
             .isTableReserved(restaurantId, tableId, timeSlot);
         
-        // ✅ 3. 결과 캐싱 (10분 TTL)
+        // 3. 결과 캐싱 (10분 TTL)
         redisTableSelectionService
             .cacheReservationStatus(restaurantId, tableId, timeSlot, isReserved);
         
-        log.debug("📊 DB 조회: tableId={}, result={}", tableId, isReserved);
+        log.debug("DB 조회: tableId={}, result={}", tableId, isReserved);
         return isReserved;
         
     } catch (Exception e) {
@@ -491,7 +491,7 @@ Before (캐시 없음):
 After (캐시 적용):
 - 첫 사용자 → 4회 DB 쿼리 → Redis 캐싱
 - 나머지 9명 → 0회 DB 쿼리 (Redis에서 조회)
-- 총 4회 DB 쿼리 (90% 감소!)
+- 총 4회 DB 쿼리 (90% 감소)
 ```
 
 ### 4. DTO 직렬화 설정
@@ -501,11 +501,11 @@ After (캐시 적용):
 @AllArgsConstructor
 public class TableSelectionInfo implements Serializable {
     
-    private static final long serialVersionUID = 1L;  // ✅ 직렬화 버전 관리
+    private static final long serialVersionUID = 1L;  // 직렬화 버전 관리
     
     private Long tableId;
     private String sessionId;
-    private LocalDateTime selectedAt;  // ✅ JavaTimeModule로 직렬화 가능
+    private LocalDateTime selectedAt;  // JavaTimeModule로 직렬화 가능
     private LocalDateTime expiryTime;
     private TableSelectStatus status;
 }
@@ -521,7 +521,7 @@ public class TableSelectionInfo implements Serializable {
 
 ### 1. Redis 설치
 
-#### Docker 사용 (권장)
+#### Docker 사용
 ```bash
 # Redis 컨테이너 실행
 docker run --name redis-tabletopia -p 6379:6379 -d redis
@@ -806,7 +806,7 @@ redis-cli keys "table:selection:*" | ForEach-Object { redis-cli del $_ }
 # Linux/Mac:
 redis-cli keys "table:selection:*" | xargs redis-cli del
 
-# 현재 DB 전체 삭제 (⚠️ 주의!)
+# 현재 DB 전체 삭제 (주의)
 127.0.0.1:6379&gt; flushdb
 OK
 ```
@@ -814,14 +814,14 @@ OK
 #### 정상 동작 로그
 ```log
 2025-10-11 14:30:00 DEBUG RealtimeTableSelectionController - 레스토랑 1 접속 요청: 세션 abc123
-2025-10-11 14:30:00 DEBUG RedisTableSelectionService - ✅ 접속자 추가: restaurantId=1, sessionId=abc123
-2025-10-11 14:30:15 DEBUG RedisTableSelectionService - ✅ Redis 저장: table:selection:1_2_2025-10-11_19:00
-2025-10-11 14:30:20 DEBUG RedisTableSelectionService - ✅ Redis 조회: table:selection:1_2_2025-10-11_19:00
-2025-10-11 14:30:25 DEBUG RedisTableSelectionService - ✅ 캐시 HIT: reservation:cache:1:1:2025-10-11T19:00
+2025-10-11 14:30:00 DEBUG RedisTableSelectionService - 접속자 추가: restaurantId=1, sessionId=abc123
+2025-10-11 14:30:15 DEBUG RedisTableSelectionService - Redis 저장: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:20 DEBUG RedisTableSelectionService - Redis 조회: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:25 DEBUG RedisTableSelectionService - 캐시 HIT: reservation:cache:1:1:2025-10-11T19:00
 ```
 #### 에러 로그
 ```log
-2025-10-11 14:30:00 ERROR RedisTableSelectionService - ❌ Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:00 ERROR RedisTableSelectionService - Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
 io.lettuce.core.RedisConnectionException: Unable to connect to Redis
 ```
 ---
@@ -873,7 +873,7 @@ Java 8 date/time type `java.time.LocalDateTime` not supported
 ```java
 // RedisConfig.java 확인
 ObjectMapper objectMapper = new ObjectMapper();
-objectMapper.registerModule(new JavaTimeModule());  // ✅ 이게 있어야 함
+objectMapper.registerModule(new JavaTimeModule());  // 이게 있어야 함
 objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 ```
 ---
@@ -899,7 +899,7 @@ redis-cli keys "reservation:cache:*"
 redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 
 # 3. 로그 확인
-# 캐시 저장이 되는지 확인: "✅ 예약 캐시 저장"
+캐시 저장이 되는지 확인
 ```
 ---
 
@@ -919,7 +919,7 @@ redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 ```bash
 # 1. TTL 확인
 redis-cli ttl "table:selection:1_2_2025-10-11_19:00"
-(integer) -1  # -1이면 TTL이 없음 (문제!)
+(integer) -1  # -1이면 TTL이 없음 (문제)
 
 # 2. 수동 삭제
 redis-cli del "table:selection:1_2_2025-10-11_19:00"
@@ -929,7 +929,7 @@ redis-cli del "table:selection:1_2_2025-10-11_19:00"
 redisTemplate.opsForValue().set(
     redisKey, 
     selectionInfo, 
-    TABLE_SELECTION_TTL,  // ✅ 이게 있어야 함
+    TABLE_SELECTION_TTL,  // 이게 있어야 함
     TimeUnit.MINUTES
 );
 ```
@@ -963,7 +963,7 @@ maxmemory 512mb
 maxmemory-policy allkeys-lru  # LRU 방식으로 오래된 키 삭제
 
 # 5. 불필요한 키 삭제
-redis-cli flushdb  # ⚠️ 개발 환경만
+redis-cli flushdb  # 개발 환경만
 ```
 ---
 
@@ -981,12 +981,12 @@ redis-cli flushdb  # ⚠️ 개발 환경만
 **해결:**
 ```java
 // 1. Redis 사용 확인
-log.debug("✅ Redis 저장: {}", redisKey);  // 이 로그가 나오는지 확인
+log.debug("Redis 저장: {}", redisKey);  // 이 로그가 나오는지 확인
 
 // 2. 두 서버가 같은 Redis를 바라보는지 확인
 # application.properties
-spring.data.redis.host=localhost  # ❌ 문제: 각 서버의 로컬 Redis
-spring.data.redis.host=redis.example.com  # ✅ 공통 Redis 서버
+spring.data.redis.host=localhost  # 문제: 각 서버의 로컬 Redis
+spring.data.redis.host=redis.example.com  # 공통 Redis 서버
 
 // 3. Redis 연결 테스트
 redis-cli -h redis.example.com -p 6379 ping
@@ -1289,33 +1289,6 @@ redis-cli --cluster create \
   192.168.1.13:6379 192.168.1.14:6379 192.168.1.15:6379 \
   --cluster-replicas 1
 ```
-<hr>
-<h2>참고 자료</h2>
-<h3>공식 문서</h3>
-<ul>
-<li><a href="https://redis.io/documentation">Redis 공식 문서</a></li>
-<li><a href="https://spring.io/projects/spring-data-redis">Spring Data Redis</a></li>
-<li><a href="https://lettuce.io/">Lettuce (Redis Client)</a></li>
-</ul>
-<h3>관련 아티클</h3>
-<ul>
-<li><a href="https://redis.io/topics/best-practices">Redis Best Practices</a></li>
-<li><a href="https://www.baeldung.com/spring-data-redis-tutorial">Spring Boot Redis Integration</a></li>
-<li><a href="https://redis.io/topics/memory-optimization">Redis Memory Optimization</a></li>
-</ul>
-<h3>내부 문서</h3>
-<ul>
-<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">웹소켓 실시간 통신 가이드</a></li>
-<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">테이블 예약 시스템 아키텍처</a></li>
-<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">API 문서</a></li>
-</ul>
-<hr>
-<h2>변경 이력</h2>
-
-버전 | 날짜 | 작성자 | 변경 내용
--- | -- | -- | --
-1.0 | 2025-10-11 | 김예진 | 초안 작성
-1.1 | 2025-12-01 | 이세형 | 서식 및 버그 수정
 
 
 <hr>
@@ -1399,7 +1372,7 @@ redis-cli keys "table:selection:*" | ForEach-Object { redis-cli del $_ }
 # Linux/Mac:
 redis-cli keys "table:selection:*" | xargs redis-cli del
 
-# 현재 DB 전체 삭제 (⚠️ 주의!)
+# 현재 DB 전체 삭제 (주의해서 사용)
 127.0.0.1:6379> flushdb
 OK
 ```
@@ -1409,15 +1382,15 @@ OK
 #### 정상 동작 로그
 ```log
 2025-10-11 14:30:00 DEBUG RealtimeTableSelectionController - 레스토랑 1 접속 요청: 세션 abc123
-2025-10-11 14:30:00 DEBUG RedisTableSelectionService - ✅ 접속자 추가: restaurantId=1, sessionId=abc123
-2025-10-11 14:30:15 DEBUG RedisTableSelectionService - ✅ Redis 저장: table:selection:1_2_2025-10-11_19:00
-2025-10-11 14:30:20 DEBUG RedisTableSelectionService - ✅ Redis 조회: table:selection:1_2_2025-10-11_19:00
-2025-10-11 14:30:25 DEBUG RedisTableSelectionService - ✅ 캐시 HIT: reservation:cache:1:1:2025-10-11T19:00
+2025-10-11 14:30:00 DEBUG RedisTableSelectionService - 접속자 추가: restaurantId=1, sessionId=abc123
+2025-10-11 14:30:15 DEBUG RedisTableSelectionService - Redis 저장: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:20 DEBUG RedisTableSelectionService - Redis 조회: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:25 DEBUG RedisTableSelectionService - 캐시 HIT: reservation:cache:1:1:2025-10-11T19:00
 ```
 
 #### 에러 로그
 ```log
-2025-10-11 14:30:00 ERROR RedisTableSelectionService - ❌ Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
+2025-10-11 14:30:00 ERROR RedisTableSelectionService - Redis 저장 실패: table:selection:1_2_2025-10-11_19:00
 io.lettuce.core.RedisConnectionException: Unable to connect to Redis
 ```
 
@@ -1469,7 +1442,7 @@ Java 8 date/time type `java.time.LocalDateTime` not supported
 ```java
 // RedisConfig.java 확인
 ObjectMapper objectMapper = new ObjectMapper();
-objectMapper.registerModule(new JavaTimeModule());  // ✅ 이게 있어야 함
+objectMapper.registerModule(new JavaTimeModule());  // 이게 있어야 함
 objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 ```
 
@@ -1492,7 +1465,7 @@ redis-cli keys "reservation:cache:*"
 redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 
 # 3. 로그 확인
-# 캐시 저장이 되는지 확인: "✅ 예약 캐시 저장"
+캐시 저장이 되는지 확인
 ```
 
 ### 문제 4: 테이블 선점이 풀리지 않음
@@ -1509,7 +1482,7 @@ redis-cli ttl "reservation:cache:1:1:2025-10-11T19:00"
 ```bash
 # 1. TTL 확인
 redis-cli ttl "table:selection:1_2_2025-10-11_19:00"
-(integer) -1  # -1이면 TTL이 없음 (문제!)
+(integer) -1  # -1이면 TTL이 없음 (문제)
 
 # 2. 수동 삭제
 redis-cli del "table:selection:1_2_2025-10-11_19:00"
@@ -1519,7 +1492,7 @@ redis-cli del "table:selection:1_2_2025-10-11_19:00"
 redisTemplate.opsForValue().set(
     redisKey, 
     selectionInfo, 
-    TABLE_SELECTION_TTL,  // ✅ 이게 있어야 함
+    TABLE_SELECTION_TTL,  // 이게 있어야 함
     TimeUnit.MINUTES
 );
 ```
@@ -1551,7 +1524,7 @@ maxmemory 512mb
 maxmemory-policy allkeys-lru  # LRU 방식으로 오래된 키 삭제
 
 # 5. 불필요한 키 삭제
-redis-cli flushdb  # ⚠️ 개발 환경만
+redis-cli flushdb  # 개발 환경만
 ```
 
 ### 문제 6: 멀티 서버 환경에서 동기화 안 됨
@@ -1566,12 +1539,12 @@ redis-cli flushdb  # ⚠️ 개발 환경만
 **해결:**
 ```java
 // 1. Redis 사용 확인
-log.debug("✅ Redis 저장: {}", redisKey);  // 이 로그가 나오는지 확인
+log.debug("Redis 저장: {}", redisKey);
 
 // 2. 두 서버가 같은 Redis를 바라보는지 확인
 # application.properties
-spring.data.redis.host=localhost  # ❌ 문제: 각 서버의 로컬 Redis
-spring.data.redis.host=redis.example.com  # ✅ 공통 Redis 서버
+spring.data.redis.host=localhost  # 문제. 각 서버의 로컬 Redis
+spring.data.redis.host=redis.example.com  # 공통 Redis 서버
 
 // 3. Redis 연결 테스트
 redis-cli -h redis.example.com -p 6379 ping
@@ -1837,11 +1810,3 @@ redis-cli --cluster create \
   192.168.1.13:6379 192.168.1.14:6379 192.168.1.15:6379 \
   --cluster-replicas 1
 ```
----
-<p><strong>작성자:</strong> 김예진<br>
-<p><strong>최종 수정자:</p></strong> 이세형<br>
-<strong>최종 수정일:</strong> 2025-12-01<br>
-<strong>문의:</strong> henry200632@gmail.com</p>
-</body></html><!--EndFragment-->
-
-
