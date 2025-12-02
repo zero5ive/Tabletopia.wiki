@@ -436,9 +436,7 @@ paths:
 
 ---
 
-## 우리 프로젝트 적용 예시
-
-### Tabletopia API 구조 예시
+## 프로젝트 적용 예시
 ```bash
 # 사용자 관리
 GET    /api/v1/users              # 사용자 목록
@@ -470,61 +468,75 @@ PUT    /api/v1/reviews/{id}       # 리뷰 수정
 DELETE /api/v1/reviews/{id}       # 리뷰 삭제
 ```
 
+```
 GET    /members           // 전체 회원 목록
 GET    /members/{id}      // 특정 회원 조회
 POST   /members           // 회원 생성
 PUT    /members/{id}      // 회원 전체 수정
 PATCH  /members/{id}      // 회원 일부 수정
 DELETE /members/{id}      // 회원 삭제
-
+```
 
 중첩 리소스
+```
 GET    /members/{id}/orders           // 특정 회원의 주문 목록
 GET    /members/{id}/orders/{orderId} // 특정 회원의 특정 주문
 POST   /members/{id}/orders           // 특정 회원에게 주문 생성
-
+```
 
 필터링과 검색
+```
 GET /members?status=active           // 상태별 필터
 GET /members?page=1&size=10         // 페이징
 GET /members?search=김철수           // 검색
 GET /members?sort=createdAt&order=desc // 정렬
-
+```
 
 특별한 액션이 필요한 경우
 
 1. 컨트롤러 패턴 (동사 허용)
+```
 POST /members/{id}/activate    // 회원 활성화
 POST /members/{id}/deactivate  // 회원 비활성화
 POST /orders/{id}/cancel       // 주문 취소
+```
 
 2. 상태 변경
+```
 PATCH /members/{id}
 {
   "status": "active"
 }
+```
 
 # 인증
+```
 POST   /auth/login
 POST   /auth/logout
 POST   /auth/refresh
+```
 
 # 회원
+```
 GET    /members              // 회원 목록
 POST   /members              // 회원가입  
 GET    /members/me           // 내 정보
 GET    /members/{id}         // 특정 회원
 PUT    /members/{id}         // 회원 정보 수정
 DELETE /members/{id}         // 회원 탈퇴
+```
 
 # 게시글
+```
 GET    /posts                // 게시글 목록
 POST   /posts                // 게시글 작성
 GET    /posts/{id}           // 게시글 상세
 PUT    /posts/{id}           // 게시글 수정
 DELETE /posts/{id}           // 게시글 삭제
+```
 
 # 댓글 (중첩 리소스)
+```
 GET    /posts/{id}/comments     // 특정 게시글의 댓글 목록
 POST   /posts/{id}/comments     // 댓글 작성
 DELETE /comments/{commentId}    // 댓글 삭제 (독립적)
