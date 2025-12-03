@@ -160,7 +160,9 @@ JWT 토큰을 생성하고 반환하는 로직을 포함합니다.
 └── [Docs] 로그인 API 문서 작성
 ```
 ### 추적 방법
-**GitHub Issue 번호**: GitHub 이슈에서 찾기
+```
+GitHub Issue 번호: GitHub 이슈에서 찾기
+```
 --- 
 
 ## 팁과 주의사항
