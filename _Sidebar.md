@@ -10,7 +10,7 @@
 
 #### 🔀 Git 워크플로우
   - [Jira Sprint 진행 중( ~ 2025/12/02)](https://github.com/Shinlogis/Tabletopia/wiki/Git-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0-%EA%B0%80%EC%9D%B4%EB%93%9C)
-  - [Jira Sprint 완료 후(2025/12/03 ~ )]()
+  - [Jira Sprint 완료 후(2025/12/03 ~ )](https://github.com/zero5ive/Tabletopia/wiki/Git-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0-%EA%B0%80%EC%9D%B4%EB%93%9C(Jira-Sprint-%EC%99%84%EB%A3%8C-%ED%9B%84))
 
 #### 📚 RESTful API 설계 가이드
 - [📚 RESTful API 설계 가이드](https://github.com/Shinlogis/Tabletopia/wiki/RESTful-API-%EC%84%A4%EA%B3%84-%EA%B0%80%EC%9D%B4%EB%93%9C)
