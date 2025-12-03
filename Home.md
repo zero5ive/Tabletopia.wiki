@@ -11,8 +11,8 @@
 - [DB 네이밍 컨벤션](https://github.com/zero5ive/Tabletopia/wiki/DB-%EB%84%A4%EC%9D%B4%EB%B0%8D-%EC%BB%A8%EB%B2%A4%EC%85%98)  
 
 ### 🗂️ 이슈 관리
-- [이슈 관리 및 라벨링 규칙(Jira Sprint 진행 중)](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99(Jira-Sprint-%EC%A7%84%ED%96%89-%EC%A4%91)) 
-- [이슈 관리 및 라벨링 규칙(Jira Sprint 완료 후)](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99(Jira-Sprint-%EC%A7%84%ED%96%89%EC%A4%91))  
+- [이슈 관리 및 라벨링 규칙(Jira Sprint 진행 중)( ~ 2025/12/02)](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99(Jira-Sprint-%EC%A7%84%ED%96%89-%EC%A4%91)) 
+- [이슈 관리 및 라벨링 규칙(Jira Sprint 완료 후)( 2025/12/03 ~ )](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99(Jira-Sprint-%EC%99%84%EB%A3%8C-%ED%9B%84))  
 
 ### 🔀 Git 워크플로우  
 - [Git 워크플로우 가이드 (브랜치/커밋/PR)(Jira Sprint 진행 중)](https://github.com/zero5ive/Tabletopia/wiki/%EC%9D%B4%EC%8A%88-%EA%B4%80%EB%A6%AC-%EB%B0%8F-%EB%9D%BC%EB%B2%A8%EB%A7%81-%EA%B7%9C%EC%B9%99(Jira-Sprint-%EC%A7%84%ED%96%89-%EC%A4%91))  
